@@ -15,8 +15,9 @@ namespace Il2CppReloaded.Gameplay
         public IntPtr Pointer = (IntPtr)(++next);
         public SeedType mSeedType;
         public bool SquishAirborne;
-        public bool Camo, Fly, Cherry, FlightReset, mDead, mIsOnBoard = true;
+        public bool Camo, Fly, Cherry, HypnoShell, FlightReset, mDead, mIsOnBoard = true;
         public int mPlantCol, mRow, mRenderOrder, mShadowRenderOrder;
+        public uint mTargetZombieID;
         public float mX, mY;
         public static bool IsFlying(SeedType type) => type == SeedType.InstantCoffee;
         public int CalcRenderOrder() => mRow * 100;
@@ -56,13 +57,14 @@ namespace FusionMod
     {
         internal static void ResetFlight(Plant plant) => plant.FlightReset = true;
     }
-    internal readonly record struct FusionPlant(SeedType Type, bool Camo = false, bool Fly = false, bool Cherry = false)
+    internal readonly record struct FusionPlant(SeedType Type, bool Camo = false, bool Fly = false, bool Cherry = false, bool HypnoShell = false)
     {
         internal SeedType NativeType => Type;
         internal static FusionPlant CamoShroom = new(SeedType.Scaredyshroom, true);
         internal static FusionPlant Flytrapper = new(SeedType.Chomper, false, true);
         internal static FusionPlant CherryDrone = new(SeedType.Blover, Cherry: true);
-        internal static FusionPlant From(Plant plant) => new(plant.mSeedType, plant.Camo, plant.Fly, plant.Cherry);
+        internal static FusionPlant HypnoPumpkin = new(SeedType.Pumpkinshell, HypnoShell: true);
+        internal static FusionPlant From(Plant plant) => new(plant.mSeedType, plant.Camo, plant.Fly, plant.Cherry, plant.HypnoShell);
         public static implicit operator FusionPlant(SeedType type) => new(type);
     }
     internal static class ShroomSlots

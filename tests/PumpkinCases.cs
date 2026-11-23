@@ -16,6 +16,7 @@ internal static class PumpkinCases
     internal static void Run()
     {
         AirDefenseCases();
+        HypnoPumpkinCases();
         foreach (var (ingredient, result) in new[] {
             (SeedType.Peashooter, FusionPlant.PumpkinPod), (SeedType.Melonpult, FusionPlant.MelonShell),
             (SeedType.Iceshroom, FusionPlant.CryoPumpkin), (SeedType.Jalapeno, FusionPlant.PyroPumpkin),
@@ -184,20 +185,66 @@ internal static class PumpkinCases
 
         board = new(); shell = Plant(board, FusionPlant.ThornyPumpkin);
         var eater = new Zombie { mBoard = board };
-        var state = ((List<PumpkinFusions.Hit>?)null, (Plant?)shell, shell.DataID, shell.mPlantHealth);
+        var state = ((List<PumpkinFusions.Hit>?)null, (Plant?)shell, shell.DataID, shell.mPlantHealth, eater.DataID);
         shell.mPlantHealth = 2;
-        state = (null, shell, shell.DataID, shell.mPlantHealth);
+        state = (null, shell, shell.DataID, shell.mPlantHealth, eater.DataID);
         shell.mPlantHealth -= 4;
         typeof(PumpkinBitePatch).GetMethod("Postfix", BindingFlags.Static | BindingFlags.NonPublic)!
             .Invoke(null, new object?[] { eater, state });
         Check(eater.Damage == 4, "Lethal native partial bite reflects its actual four HP loss");
         board = new(); shell = Plant(board, FusionPlant.StinkyPumpkin); eater = new Zombie { mBoard = board };
-        state = (null, shell, shell.DataID, shell.mPlantHealth); shell.mPlantHealth -= 10;
+        state = (null, shell, shell.DataID, shell.mPlantHealth, eater.DataID); shell.mPlantHealth -= 10;
         typeof(PumpkinBitePatch).GetMethod("Postfix", BindingFlags.Static | BindingFlags.NonPublic)!
             .Invoke(null, new object?[] { eater, state });
         Check(eater.Poison == 1 && eater.mYuckyFace && eater.Damage == 0,
             "Stinky bite adds poison and starts native delayed garlic lane change");
 
+    }
+
+    private static void HypnoPumpkinCases()
+    {
+        Check(FusionRecipes.TryGet(SeedType.Pumpkinshell, SeedType.Hypnoshroom, out var fusion)
+            && fusion == FusionPlant.HypnoPumpkin
+            && !FusionRecipes.TryGet(SeedType.Hypnoshroom, SeedType.Pumpkinshell, out _), "Directed Hypno Pumpkin recipe");
+        var board = new Board();
+        var shell = Plant(board, FusionPlant.HypnoPumpkin);
+        var flying = new Zombie { mBoard = board, Flying = true, mMindControlled = true, X = 20, mPosX = 20 };
+        var guard = new Zombie { mBoard = board, mMindControlled = true, X = 20, mPosX = 20 };
+        board.m_zombies.Add(flying);
+        board.m_zombies.Add(guard);
+        PumpkinFusions.Tick(shell);
+        var heldX = guard.mPosX;
+        PumpkinFusions.Tick(shell);
+        Check((uint)shell.mTargetZombieID == guard.DataID && Math.Abs(guard.mPosX - heldX) < .001f,
+            "Capture rejects flyers and maintains ground guard position");
+
+        var hit = PumpkinFusions.Capture(shell)!;
+        shell.mPlantHealth = 3950;
+        hit.Apply();
+        Check(shell.mPlantHealth == 4000, "Guard restores the shell's pre-hit health");
+        shell.mPlantHealth = 3950;
+        hit.Apply();
+        Check(guard.Damage == 50 && hit.Redirected == 50 && shell.mPlantHealth == 3950,
+            "A captured hit redirects once and restores health");
+        var stale = PumpkinFusions.Capture(shell)!;
+        guard.DataID++;
+        shell.mPlantHealth = 3900;
+        stale.Apply();
+        Check(guard.Damage == 50 && shell.mPlantHealth == 3900, "Recycled guard cannot receive an in-flight hit");
+        guard.mRow = 1;
+        PumpkinFusions.Tick(shell);
+        Check(shell.mTargetZombieID == 0, "A guard in another row is released");
+
+        int successes = 0;
+        for (int roll = 0; roll < 25; ++roll)
+        {
+            board.RandomValue = roll;
+            var biter = new Zombie { mBoard = board };
+            HypnoPumpkin.AfterBite(shell, biter, 50);
+            if (biter.mMindControlled) ++successes;
+        }
+        Check(successes == 1, "Exactly one of 25 source bite rolls hypnotizes the attacker");
+        Console.WriteLine("Hypno Pumpkin recipe, guard, redirection and bite-roll checks passed.");
     }
 
     private static void AirDefenseCases()

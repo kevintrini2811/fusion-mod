@@ -11,12 +11,12 @@ namespace Il2CppReloaded.Gameplay {
     public enum ProjectileType { Pea, Star, Spike, ZombiePea, Basketball }
     public enum ProjectileMotion { Straight, Star }
     public enum ZombieID : uint { }
-    public enum ZombieType { Catapult, Balloon = 30, Zamboni = 12, Normal = 0, Gravestone = 99, Target }
+    public enum ZombieType { Catapult, Balloon = 30, Zamboni = 12, Normal = 0, Gravestone = 99, Target, Boss }
     public enum ParticleEffect { PeaSplat, SnowpeaSplat, Powie, FumeCloud, PoolSplash, IceSparkle, StarSplat }
     [Flags] public enum DamageRangeFlags { Ground = 1, Flying = 2, Dog = 4 }
     [Flags] public enum DamageFlags { None = 0, BypassesShield = 1, Spike = 2 }
     public readonly record struct Point(float x,float y);
-    public readonly record struct Rect(float xMin, float yMin, float xMax, float yMax) { public Point center => new((xMin+xMax)/2,(yMin+yMax)/2); }
+    public readonly record struct Rect(float xMin, float yMin, float xMax, float yMax) { public Point center => new((xMin+xMax)/2,(yMin+yMax)/2); public float width => xMax - xMin; }
     public class SoundSystem { public void PlayFoley(Il2CppReloaded.Services.FoleyType type) {} }
     public enum PlantingReason { Ok, NotHere, OnlyInPool }
     public enum CoinType { UsableSeedPacket }
@@ -82,6 +82,7 @@ namespace Il2CppReloaded.Gameplay {
         public Board mBoard = null!; public SeedType mSeedType,mImitaterType;
         public int mPlantHealth=300,mPlantMaxHealth=300,mDoSpecialCountdown,mStartRow,mShootingCounter,mTargetX,mTargetY,mLaunchCounter,mLaunchRate;
         public int mPlantCol,mRow,mWidth=80,mHeight=80,mRenderOrder,mEatenFlashCountdown;
+        public ZombieID mTargetZombieID;
         public float mX,mY; public bool mDead,mIsAsleep,mIsOnBoard=true,Carried,mSquished;
         public Rect GetPlantAttackRect(PlantWeapon weapon) => new(mX - 20,mY,mX + 100,mY + 80);
         public bool NotOnGround() => Carried; public void Die() => mDead=true;
@@ -109,7 +110,9 @@ namespace Il2CppReloaded.Gameplay {
         public Board mBoard=null!; public ZombieType mZombieType;
         public bool mDead,mMindControlled,mYuckyFace,Dying,Chilled,ColdRemoved,Immune,Flying; public bool IsFlying() => Flying; public Action? OnDamage;
         public int mRow,mIceTrapCounter,mYuckyFaceCounter,mTargetRow,Damage,Poison,Frost,Embers;
-        public float X=200,Y=40; public Rect GetZombieRect() => new(X,Y,X+40,Y+80);
+        public float X=200,Y=40, mPosX; public float mX { get => X; set => X=value; }
+        public Rect GetZombieRect() => new(X,Y,X+40,Y+80);
+        public void UpdateZombiePosition() { }
         public bool IsDeadOrDying() => Dying; public void StopEating() {} public void UpdateAnimSpeed() {} public void EatPlant() {} public void CanTargetPlant() {}
         public void ApplyChill(bool ice) => Chilled=true; public void RemoveColdEffects() { ColdRemoved=true; mIceTrapCounter=0; }
         public void LandFlyer(DamageFlags flags) { Flying=false; }
@@ -120,6 +123,7 @@ namespace Il2CppReloaded.Gameplay {
 namespace FusionMod {
     using Il2CppReloaded.Gameplay;
     internal static class HypnoPlants { internal static bool MindControl(Zombie z) { if(z.mDead||z.Dying||z.mMindControlled)return false;z.mMindControlled=true;return true; } }
+    internal static class BiteEvents { internal static int Count(Plant plant, Zombie zombie, int damage) => damage / 50; }
     internal static class IceInstantFusions { internal static void Freeze(Zombie z,int ticks) { if(!z.Immune&&!z.mDead&&!z.Dying)z.mIceTrapCounter=Math.Max(z.mIceTrapCounter,ticks); } }
     internal static class PotFusions { internal static void FadeFog(IntPtr array,int cols,int rows,int col,int row,int radius=0) { } }
     internal static class PuffShooters { internal const float FlightHeight = 40; }

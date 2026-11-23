@@ -18,6 +18,8 @@
     <Compile Include="SeaSupportCases.cs" />
     <Compile Include="PumpkinCases.cs" />
     <Compile Include="../src/PumpkinFusions.cs" />
+    <Compile Include="../src/HypnoPumpkin.cs" />
+    <Compile Include="Adapters/SourceUnit.cs" />
     <Compile Include="../src/PlantQueryHide.cs" />
     <Compile Include="../src/AirDefenses.cs" />
     <Compile Include="../src/SeaSupportFusions.cs" />

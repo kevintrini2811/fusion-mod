@@ -50,4 +50,8 @@ Check(cherry.FlightReset && cherry.mPlantCol == 3 && cherry.mRow == 3,
     "Cherry Drone relocation resets its attack at the new air slot");
 AirPlants.Move(board, air, 4, 3);
 Check(!air.FlightReset, "Cherry Drone relocation preserves other air variants");
+var shell = new Plant { mSeedType = SeedType.Pumpkinshell, HypnoShell = true, mTargetZombieID = 65537, mPlantCol = 1, mRow = 1 };
+AirPlants.Move(board, shell, 3, 2);
+Check(shell.mTargetZombieID == 0 && shell.mPlantCol == 3 && shell.mRow == 2,
+    "Moving a Hypno Pumpkin clears its saved guard handle");
 Console.WriteLine("Air placement and target checks passed.");

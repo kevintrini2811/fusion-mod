@@ -1974,6 +1974,16 @@
       "identity": "FusionPlant.DebrisPult",
       "evidence": "Registers both Doom-shroom and Kernel-pult orders. Butter can copy adjacent lobber shots, using charge gained from same-lane Ember deaths."
     },
+    "Pea Drone": {
+      "available": true,
+      "identity": "FusionPlant.PeaDrone",
+      "evidence": "Registers both Blover and Peashooter orders and uses the existing independent air layer."
+    },
+    "Hypno Pumpkin": {
+      "available": true,
+      "identity": "FusionPlant.HypnoPumpkin",
+      "evidence": "Uses the directed Hypno-shroom-on-Pumpkin recipe and guards its shell with a captured ally."
+    },
     "Bombrella": {
       "available": true,
       "identity": "FusionPlant.Bombrella",

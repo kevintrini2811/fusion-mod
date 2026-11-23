@@ -92,6 +92,7 @@ internal static class PumpkinFusions
         plant.mLaunchCounter = identity == FusionPlant.PuffKin ? 300 : identity == FusionPlant.NutShell ? KernelGrowthTicks : 0;
         plant.mStartRow = 0;
         plant.mTargetX = identity == FusionPlant.NutShell ? 3 : identity == FusionPlant.SpikyPumpkin ? -1 : 0;
+        if (identity == FusionPlant.HypnoPumpkin) plant.mTargetZombieID = 0;
         if (identity == FusionPlant.WindyPumpkin) plant.mLaunchCounter = 3000;
         if (identity == FusionPlant.JackOPlantern) plant.mLaunchCounter = 1500;
         if (identity == FusionPlant.DoomPumpkin)
@@ -122,6 +123,11 @@ internal static class PumpkinFusions
         if (!ChomperFusions.Active(plant)) return;
         if (!FusionTime.SourceStep(plant, typeof(PumpkinFusions))) return;
         var identity = FusionPlant.From(plant);
+        if (identity == FusionPlant.HypnoPumpkin)
+        {
+            HypnoPumpkin.Tick(plant);
+            return;
+        }
         if (identity == FusionPlant.DoomPumpkin)
         {
             TickDoom(plant);
@@ -302,11 +308,16 @@ internal static class PumpkinFusions
         internal readonly uint Id, ShellId;
         internal readonly int Health;
         internal readonly bool Armor, Drone;
+        private readonly Zombie? guard;
+        private readonly uint guardId;
+        internal int Redirected { get; private set; }
         internal bool Eating;
         internal bool Applied;
-        internal Hit(Plant plant, Plant shell)
+        internal Hit(Plant plant, Plant shell, Zombie? guard = null)
         {
             Plant = plant; Shell = shell; Id = plant.DataID; ShellId = shell.DataID;
+            this.guard = guard;
+            guardId = guard?.DataID ?? 0;
             Health = plant.mPlantHealth;
             Drone = AirDefenses.IsDrone(shell);
             Armor = !Drone && Armored(shell);
@@ -317,7 +328,15 @@ internal static class PumpkinFusions
                 || Plant.mBoard?.Pointer != Shell.mBoard?.Pointer || Plant.mPlantHealth >= Health
                 || Drone && Plant.Pointer != Shell.Pointer && !ChomperFusions.Active(Shell)) return;
             Applied = true;
-            int damage = Health - Plant.mPlantHealth;
+            int damage = (int)Math.Min(int.MaxValue, (long)Health - Plant.mPlantHealth);
+            if (guard != null)
+            {
+                if (guard.DataID != guardId || HypnoPumpkin.Guard(Shell)?.Pointer != guard.Pointer) return;
+                Redirected = damage;
+                Plant.mPlantHealth = Health;
+                guard.TakeDamage(damage, (DamageFlags)0);
+                return;
+            }
             if (Plant.Pointer == Shell.Pointer)
             {
                 if (Drone) Shell.mLaunchCounter = AirDefenses.RecoveryDelay;
@@ -348,6 +367,8 @@ internal static class PumpkinFusions
         var layers = plant.mBoard.GetPlantsOnLawn(plant.mPlantCol, plant.mRow);
         if (layers.FlyingPlant is { } drone && drone.Pointer != plant.Pointer && AirDefenses.IsDrone(drone)
             && ChomperFusions.Active(drone)) return new(plant, drone);
+        if (identity == FusionPlant.HypnoPumpkin && HypnoPumpkin.Guard(plant) is { } guard)
+            return new(plant, plant, guard);
         if (identity == FusionPlant.PuffKin) return new(plant, plant);
         var shell = layers.PumpkinPlant;
         return shell != null && shell.Pointer != plant.Pointer && ChomperFusions.Active(shell)
@@ -375,24 +396,31 @@ internal static class PumpkinAbilityPatch
 [HarmonyPatch(typeof(Zombie), nameof(Zombie.EatPlant))]
 internal static class PumpkinBitePatch
 {
-    private static void Prefix(Plant thePlant,
-        out (List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health) __state)
+    private static void Prefix(Zombie __instance, Plant thePlant,
+        out (List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health, uint Attacker) __state)
     {
-        __state = (PumpkinFusions.Current, thePlant, thePlant?.DataID ?? 0, thePlant?.mPlantHealth ?? 0);
+        __state = (PumpkinFusions.Current, thePlant, thePlant?.DataID ?? 0, thePlant?.mPlantHealth ?? 0, __instance.DataID);
         PumpkinFusions.Current = thePlant != null && PumpkinFusions.Capture(thePlant) is { } hit ? new() { hit } : null;
         if (PumpkinFusions.Current != null) PumpkinFusions.Current[0].Eating = true;
     }
     [HarmonyPriority(Priority.Last)]
     private static void Postfix(Zombie __instance,
-        (List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health) __state)
+        (List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health, uint Attacker) __state)
     {
         PumpkinFusions.Apply(PumpkinFusions.Current);
         var plant = __state.Plant;
         if (plant == null || plant.mBoard == null || plant.DataID != __state.Id || plant.mBoard.Pointer != __instance.mBoard?.Pointer
-            || (FusionPlant.From(plant) != FusionPlant.ThornyPumpkin && FusionPlant.From(plant) != FusionPlant.StinkyPumpkin)
-            || plant.mPlantHealth >= __state.Health
-            || __instance.mDead || __instance.IsDeadOrDying() || __instance.mMindControlled) return;
-        if (FusionPlant.From(plant) == FusionPlant.StinkyPumpkin)
+            || __instance.DataID != __state.Attacker || __instance.mDead || __instance.IsDeadOrDying() || __instance.mMindControlled) return;
+        var identity = FusionPlant.From(plant);
+        int damage = (int)Math.Clamp((long)__state.Health - plant.mPlantHealth, 0, int.MaxValue);
+        if (identity == FusionPlant.HypnoPumpkin)
+        {
+            int redirected = PumpkinFusions.Current?.FirstOrDefault(hit => hit.Id == __state.Id)?.Redirected ?? 0;
+            HypnoPumpkin.AfterBite(plant, __instance, Math.Max(damage, redirected));
+            return;
+        }
+        if (damage == 0) return;
+        if (identity == FusionPlant.StinkyPumpkin)
         {
             PoisonShooters.PoisonBite(plant.mBoard, __instance);
             __instance.StopEating();
@@ -400,10 +428,9 @@ internal static class PumpkinBitePatch
             __instance.mYuckyFaceCounter = 0;
             __instance.UpdateAnimSpeed();
         }
-        else __instance.TakeDamage((int)Math.Min(int.MaxValue,
-            (long)__state.Health - plant.mPlantHealth), DamageFlags.BypassesShield);
+        else if (identity == FusionPlant.ThornyPumpkin) __instance.TakeDamage(damage, DamageFlags.BypassesShield);
     }
-    private static void Finalizer((List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health) __state) =>
+    private static void Finalizer((List<PumpkinFusions.Hit>? Previous, Plant? Plant, uint Id, int Health, uint Attacker) __state) =>
         PumpkinFusions.Current = __state.Previous;
 }
 [HarmonyPatch]

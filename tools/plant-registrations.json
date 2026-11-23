@@ -1570,6 +1570,12 @@
       "model": "FumingPumpkin"
     },
     {
+      "name": "HypnoPumpkin",
+      "native": "Pumpkinshell",
+      "marker": "Hypnoshroom",
+      "model": "FumingPumpkin"
+    },
+    {
       "name": "RoastedPotato",
       "native": "Potatomine",
       "marker": "Cobcannon"
@@ -1748,6 +1754,12 @@
       "native": "Blover",
       "marker": "Cactus",
       "model": "BallCactus"
+    },
+    {
+      "name": "PeaDrone",
+      "native": "Blover",
+      "marker": "Peashooter",
+      "model": "BlazePea"
     },
     {
       "name": "CherryDrone",
@@ -2230,7 +2242,8 @@
       "PumpkinMine",
       "SunnyPumpkin",
       "PumpkinBrazier",
-      "DoomPumpkin"
+      "DoomPumpkin",
+      "HypnoPumpkin"
     ],
     "IsCactusFusion": [
       "SaguaroShroom",

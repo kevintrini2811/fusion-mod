@@ -18,6 +18,7 @@ internal static class FusionRecipes
         [(SeedType.Blover, SeedType.Melonpult)] = FusionPlant.FallMelon,
         [(SeedType.Blover, SeedType.Squash)] = FusionPlant.SquashDrone,
         [(SeedType.Blover, SeedType.Cactus)] = FusionPlant.CactusDrone,
+        [(SeedType.Blover, SeedType.Peashooter)] = FusionPlant.PeaDrone,
         [(SeedType.Blover, SeedType.Cherrybomb)] = FusionPlant.CherryDrone,
         [(SeedType.Blover, SeedType.Umbrella)] = FusionPlant.Hoverleaf,
         [(SeedType.Blover, SeedType.Potatomine)] = FusionPlant.Levitater,
@@ -134,6 +135,7 @@ internal static class FusionRecipes
         [(SeedType.Pumpkinshell, SeedType.Jalapeno)] = FusionPlant.PyroPumpkin,
         [(SeedType.Pumpkinshell, SeedType.Torchwood)] = FusionPlant.PumpkinBrazier,
         [(SeedType.Pumpkinshell, SeedType.Doomshroom)] = FusionPlant.DoomPumpkin,
+        [(SeedType.Pumpkinshell, SeedType.Hypnoshroom)] = FusionPlant.HypnoPumpkin,
         [(SeedType.Garlic, SeedType.Doomshroom)] = FusionPlant.DoomGarlic,
         [(SeedType.Wallnut, SeedType.Doomshroom)] = FusionPlant.DoomNut,
         [(SeedType.Sunflower, SeedType.Doomshroom)] = FusionPlant.Doomflower,
@@ -465,7 +467,8 @@ internal static class FusionRecipes
             || incoming == (FusionPlant)SeedType.Magnetshroom || incoming == (FusionPlant)SeedType.Doomshroom
             || incoming == (FusionPlant)SeedType.Torchwood)
         || existing == (FusionPlant)SeedType.Tanglekelp && incoming == (FusionPlant)SeedType.Torchwood
-        || existing == (FusionPlant)SeedType.Pumpkinshell && incoming is { NativeType: SeedType.Torchwood or SeedType.Doomshroom, Marker: SeedType.None }
+        || existing == (FusionPlant)SeedType.Pumpkinshell
+            && incoming is { NativeType: SeedType.Torchwood or SeedType.Doomshroom or SeedType.Hypnoshroom, Marker: SeedType.None }
         || existing == FusionPlant.RustShroom && incoming == FusionPlant.FootballHelmet
         || existing == FusionPlant.DormantShroom && incoming == FusionPlant.Bucket;
 

@@ -321,6 +321,7 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
     internal static readonly FusionPlant RoastedPumpkin = new(SeedType.Pumpkinshell, SeedType.Cobcannon);
     internal static readonly FusionPlant PumpkinBrazier = new(SeedType.Pumpkinshell, SeedType.Torchwood);
     internal static readonly FusionPlant DoomPumpkin = new(SeedType.Pumpkinshell, SeedType.Doomshroom);
+    internal static readonly FusionPlant HypnoPumpkin = new(SeedType.Pumpkinshell, SeedType.Hypnoshroom);
     internal static readonly FusionPlant RoastedPotato = new(SeedType.Potatomine, SeedType.Cobcannon);
     internal static readonly FusionPlant TideShroom = new(SeedType.Seashroom, SeedType.Blover);
     internal static readonly FusionPlant TorchDriftwood = new(SeedType.Seashroom, SeedType.Torchwood);
@@ -355,6 +356,7 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
     internal static readonly FusionPlant Hoverleaf = new(SeedType.Blover, SeedType.Umbrella);
     internal static readonly FusionPlant DroneNut = new(SeedType.Blover, SeedType.Wallnut);
     internal static readonly FusionPlant CactusDrone = new(SeedType.Blover, SeedType.Cactus);
+    internal static readonly FusionPlant PeaDrone = new(SeedType.Blover, SeedType.Peashooter);
     internal static readonly FusionPlant CherryDrone = new(SeedType.Blover, SeedType.Cherrybomb);
     internal static readonly FusionPlant FallMelon = new(SeedType.Blover, SeedType.Melonpult);
     internal static readonly FusionPlant SquashDrone = new(SeedType.Blover, SeedType.Squash);
@@ -567,7 +569,8 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
         plant == SpikyPumpkin || plant == JackOPlantern || plant == SeaShell ||
         plant == PumpkinPod || plant == MelonShell || plant == CryoPumpkin ||
         plant == PyroPumpkin || plant == Chompkin || plant == PumpkinMine ||
-        plant == SunnyPumpkin || plant == PumpkinBrazier || plant == DoomPumpkin;
+        plant == SunnyPumpkin || plant == PumpkinBrazier || plant == DoomPumpkin ||
+        plant == HypnoPumpkin;
 
     internal static bool IsCactusFusion(FusionPlant plant) =>
         plant == SaguaroShroom || plant == IceCactus || plant == MagnetCactus ||
@@ -702,25 +705,25 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
         plant == MarigoldMine || plant == UmbrellaKale || plant == UmbrellaRind ||
         plant == LumosUmbrella || plant == IcePot || plant == RoastedSquash ||
         plant == RoastedWallNut || plant == RoastedPumpkin || plant == PumpkinBrazier ||
-        plant == DoomPumpkin || plant == RoastedPotato || plant == TideShroom ||
-        plant == TorchDriftwood || plant == RoastedSeaShroom || plant == BlacklightPlantern ||
-        plant == Scorchwood || plant == Stenchwood || plant == Nutwood ||
-        plant == Torchthree || plant == Sparkwood || plant == Hypnowood ||
-        plant == HotPotato || plant == Boomwood || plant == Doomwood ||
-        plant == Squashwood || plant == Torchweed || plant == RoastedSpikeweed ||
-        plant == HypnoChomper || plant == BoltPult || plant == FootballShroom ||
-        plant == DoomplateShroom || plant == NibbleShroom || plant == Squish ||
-        plant == GulperShroom || plant == WeedSpreader || plant == MagnetBlover ||
-        plant == LumosMagnet || plant == SolarMagnet || plant == GrenadierMagnet ||
-        plant == PepperPopper || plant == MadPepper || plant == Hoverleaf ||
-        plant == DroneNut || plant == CactusDrone || plant == CherryDrone ||
-        plant == FallMelon || plant == SquashDrone || plant == LumosAngler ||
-        plant == Starglow || plant == FrostburnWood || plant == DoomPult ||
-        plant == PopcornPult || plant == DebrisPult || plant == Bombrella ||
-        plant == Doombrella || plant == Levitater || plant == AnchorShroom ||
-        plant == OrcaShroom || plant == TrippyShroom || plant == CometShroom ||
-        plant == CatalystShroom || plant == CryonicShroom || plant == CurseShroom ||
-        plant == ZodiacShroom;
+        plant == DoomPumpkin || plant == HypnoPumpkin || plant == RoastedPotato ||
+        plant == TideShroom || plant == TorchDriftwood || plant == RoastedSeaShroom ||
+        plant == BlacklightPlantern || plant == Scorchwood || plant == Stenchwood ||
+        plant == Nutwood || plant == Torchthree || plant == Sparkwood ||
+        plant == Hypnowood || plant == HotPotato || plant == Boomwood ||
+        plant == Doomwood || plant == Squashwood || plant == Torchweed ||
+        plant == RoastedSpikeweed || plant == HypnoChomper || plant == BoltPult ||
+        plant == FootballShroom || plant == DoomplateShroom || plant == NibbleShroom ||
+        plant == Squish || plant == GulperShroom || plant == WeedSpreader ||
+        plant == MagnetBlover || plant == LumosMagnet || plant == SolarMagnet ||
+        plant == GrenadierMagnet || plant == PepperPopper || plant == MadPepper ||
+        plant == Hoverleaf || plant == DroneNut || plant == CactusDrone ||
+        plant == PeaDrone || plant == CherryDrone || plant == FallMelon ||
+        plant == SquashDrone || plant == LumosAngler || plant == Starglow ||
+        plant == FrostburnWood || plant == DoomPult || plant == PopcornPult ||
+        plant == DebrisPult || plant == Bombrella || plant == Doombrella ||
+        plant == Levitater || plant == AnchorShroom || plant == OrcaShroom ||
+        plant == TrippyShroom || plant == CometShroom || plant == CatalystShroom ||
+        plant == CryonicShroom || plant == CurseShroom || plant == ZodiacShroom;
 
     internal static FusionPlant From(Plant plant) =>
         (plant.mSeedType, plant.mImitaterType) switch
@@ -1037,6 +1040,7 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
             (SeedType.Pumpkinshell, SeedType.Cobcannon) => RoastedPumpkin,
             (SeedType.Pumpkinshell, SeedType.Torchwood) => PumpkinBrazier,
             (SeedType.Pumpkinshell, SeedType.Doomshroom) => DoomPumpkin,
+            (SeedType.Pumpkinshell, SeedType.Hypnoshroom) => HypnoPumpkin,
             (SeedType.Potatomine, SeedType.Cobcannon) => RoastedPotato,
             (SeedType.Seashroom, SeedType.Blover) => TideShroom,
             (SeedType.Seashroom, SeedType.Torchwood) => TorchDriftwood,
@@ -1071,6 +1075,7 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
             (SeedType.Blover, SeedType.Umbrella) => Hoverleaf,
             (SeedType.Blover, SeedType.Wallnut) => DroneNut,
             (SeedType.Blover, SeedType.Cactus) => CactusDrone,
+            (SeedType.Blover, SeedType.Peashooter) => PeaDrone,
             (SeedType.Blover, SeedType.Cherrybomb) => CherryDrone,
             (SeedType.Blover, SeedType.Melonpult) => FallMelon,
             (SeedType.Blover, SeedType.Squash) => SquashDrone,

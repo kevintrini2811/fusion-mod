@@ -467,6 +467,7 @@ internal static partial class ImportedPeaVisuals
         new(FusionPlant.RoastedPumpkin, "RoastedPumpkin"),
         new(FusionPlant.PumpkinBrazier, "RoastedPumpkin"),
         new(FusionPlant.DoomPumpkin, "FumingPumpkin"),
+        new(FusionPlant.HypnoPumpkin, "FumingPumpkin"),
         new(FusionPlant.RoastedPotato, "RoastedPotato"),
         new(FusionPlant.TideShroom, "TideShroom"),
         new(FusionPlant.TorchDriftwood, "TideShroom"),
@@ -501,6 +502,7 @@ internal static partial class ImportedPeaVisuals
         new(FusionPlant.Hoverleaf, "UmbrellaCap"),
         new(FusionPlant.DroneNut, "FrostWallNut"),
         new(FusionPlant.CactusDrone, "BallCactus"),
+        new(FusionPlant.PeaDrone, "BlazePea"),
         new(FusionPlant.CherryDrone, "CherryDroneProjectile"),
         new(FusionPlant.FallMelon, "SpringMelon"),
         new(FusionPlant.SquashDrone, "MiniSquashProjectile"),
@@ -1619,6 +1621,15 @@ internal static partial class ImportedPeaVisuals
                 baseClip = "shoot";
                 baseTime = (AirRaidFusions.CactusShootTicks - Plant.mShootingCounter) * .01f;
             }
+            if (!preview && assets.Identity == FusionPlant.PeaDrone && Plant.mShootingCounter > 0
+                && model.Clips.TryGetValue("shoot", out var peaDroneShot))
+            {
+                shoot = null;
+                baseClip = "shoot";
+                int duration = Math.Min(AirRaidFusions.PeaShootTicks, Math.Max(1, Plant.mLaunchRate));
+                baseTime = Math.Clamp(1 - Plant.mShootingCounter / (float)duration, 0, 1)
+                    * (peaDroneShot.Duration - .00001f);
+            }
             if (!preview && FusionPlant.IsContactUmbrella(assets.Identity))
             {
                 if (Plant.mShootingCounter > 0)
@@ -2257,6 +2268,8 @@ internal static partial class ImportedPeaVisuals
             if (assets.Identity == FusionPlant.CryonicShroom) tint *= new Color(.52f, .85f, 1, 1);
             if (assets.Identity == FusionPlant.PumpkinBrazier) tint *= new Color(1, .73f, .43f, 1);
             if (assets.Identity == FusionPlant.DoomPumpkin) tint *= new Color(.62f, .61f, .82f, 1);
+            if (assets.Identity == FusionPlant.HypnoPumpkin) tint *= new Color(.94f, .43f, .79f, 1);
+            if (assets.Identity == FusionPlant.PeaDrone) tint *= new Color(.66f, 1, .72f, 1);
             for (int i = 0; i < renderers.Length; ++i)
                 if (renderers[i] != null)
                 {

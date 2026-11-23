@@ -1,4 +1,6 @@
-# Fusion Mod 24.17.0
+# Fusion Mod 24.18.0
+
+Version 24.18.0 adds Pea Drone and Hypno Pumpkin. Blover and Peashooter fuse in either order. Pea Drone fires ordinary peas from the air slot and matches a faster plant below it. Place Hypno-shroom on an existing Pumpkin to create Hypno Pumpkin. The shell can hypnotize a biter and holds one nearby grounded ally to absorb incoming hits.
 
 Version 24.17.0 adds Popcorn-pult and Debris-pult. Fuse Kernel-pult with Jalapeno or Doom-shroom in either order. Popcorn-pult burns its lane with butter and briefly boosts fire plant damage there. Debris-pult marks its targets with Ember and gains energy when a marked zombie dies in its lane. With at least two energy, its butter volley copies up to one primary shot from each adjacent lobber, spending one energy per successful copy.
 

@@ -8,14 +8,17 @@ namespace FusionMod;
 internal static class AirRaidFusions
 {
     private const int CactusInterval = 150, ShotGap = 10;
+    private const int PeaInterval = 150;
     private const int CherryInterval = 1500, OffsetPrecision = 256;
     private const int SquashInterval = 200, SquashWindup = 20, SquashRecovery = 30;
     private const float CherrySearchRadius = 3 * BloverFusions.Unit;
     private const float CherryContactRadius = .5f * BloverFusions.Unit;
     internal const int CactusShootTicks = 50;
+    internal const int PeaShootTicks = 50;
 
     internal static bool Owns(FusionPlant identity) =>
-        identity == FusionPlant.CactusDrone || identity == FusionPlant.CherryDrone || identity == FusionPlant.SquashDrone;
+        identity == FusionPlant.CactusDrone || identity == FusionPlant.CherryDrone
+        || identity == FusionPlant.SquashDrone || identity == FusionPlant.PeaDrone;
 
     internal static void Initialize(Plant plant)
     {
@@ -45,7 +48,45 @@ internal static class AirRaidFusions
         if (plant.mLaunchCounter > 0) --plant.mLaunchCounter;
         if (identity == FusionPlant.CactusDrone) TickCactus(plant);
         else if (identity == FusionPlant.CherryDrone) TickCherry(plant);
+        else if (identity == FusionPlant.PeaDrone) TickPea(plant);
         else TickSquash(plant);
+    }
+
+    private static void TickPea(Plant plant)
+    {
+        var board = plant.mBoard;
+        var below = board.GetPlantsOnLawn(plant.mPlantCol, plant.mRow).NormalPlant;
+        int interval = below != null && ChomperFusions.Active(below) && below.mLaunchRate > 0
+            ? Math.Min(PeaInterval, below.mLaunchRate) : PeaInterval;
+        if (plant.mLaunchRate != interval)
+        {
+            if (plant.mLaunchRate > 0)
+                plant.mLaunchCounter = (int)Math.Ceiling((double)plant.mLaunchCounter * interval / plant.mLaunchRate);
+            plant.mLaunchRate = interval;
+        }
+        if (plant.mShootingCounter > 0) --plant.mShootingCounter;
+        if (plant.mLaunchCounter != 0) return;
+        float x = plant.mX + plant.mWidth / 2f, y = plant.mY + plant.mHeight / 2f;
+        for (int i = 0; i < board.m_zombies.Count; ++i)
+        {
+            if (board.m_zombies[i] is not { } zombie || zombie.mRow != plant.mRow
+                || zombie.mZombieType is ZombieType.Gravestone or ZombieType.Target
+                || !SquashFusions.Eligible(board, zombie, DamageRangeFlags.Ground)
+                || zombie.GetZombieRect().xMax < x) continue;
+            // Match the flight state normally applied by Plant.Fire after allocation.
+            var shot = board.AddProjectile(x, y, plant.mRenderOrder + 1, plant.mRow, ProjectileType.PeashooterPea);
+            if (shot == null || shot.mDead) return;
+            shot.mMotionType = ProjectileMotion.Straight;
+            shot.mVelX = 3.33f;
+            shot.mShadowY = shot.mPosY + PuffShooters.FlightHeight;
+            shot.mDamageRangeFlags = DamageRangeFlags.Ground;
+            FusionProjectileTime.SourceLaunch(shot,
+                FusionProjectileTime.Age | FusionProjectileTime.Planar | FusionProjectileTime.FixedStep);
+            plant.mLaunchCounter = interval;
+            plant.mShootingCounter = Math.Min(PeaShootTicks, interval);
+            plant.mApp.SoundSystem.PlayFoley(FoleyType.Throw);
+            return;
+        }
     }
 
     private static void TickCactus(Plant plant)
