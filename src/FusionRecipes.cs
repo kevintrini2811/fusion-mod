@@ -11,6 +11,8 @@ internal static class FusionRecipes
     {
         [(SeedType.Iceshroom, SeedType.Torchwood)] = FusionPlant.FrostburnWood,
         [(SeedType.Doomshroom, SeedType.Melonpult)] = FusionPlant.DoomPult,
+        [(SeedType.Doomshroom, SeedType.Kernelpult)] = FusionPlant.DebrisPult,
+        [(SeedType.Jalapeno, SeedType.Kernelpult)] = FusionPlant.PopcornPult,
         [(SeedType.Chomper, SeedType.Plantern)] = FusionPlant.LumosAngler,
         [(SeedType.Plantern, SeedType.Starfruit)] = FusionPlant.Starglow,
         [(SeedType.Blover, SeedType.Melonpult)] = FusionPlant.FallMelon,

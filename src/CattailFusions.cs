@@ -47,7 +47,7 @@ internal static class CattailFusions
         if (shot.mDead || shot.mProjectileType != ProjectileType.Spike || Firing is not { } plant
             || plant.mBoard?.Pointer != shot.mBoard?.Pointer || !ChomperFusions.Active(plant)) return;
         shot.mCobTargetX = FusionPlant.From(plant) == FusionPlant.FrostCattail ? IceShot : FireShot;
-        shot.mCobTargetRow = 40;
+        shot.mCobTargetRow = PopcornHeat.Damage(plant, 40);
         ImportedPeaVisuals.EnsureCattailProjectile(shot);
     }
 

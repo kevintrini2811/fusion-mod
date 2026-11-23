@@ -122,6 +122,7 @@ internal static class SunflowerFusions
         var board = plant.mBoard;
         int row = plant.mRow, order = plant.mRenderOrder;
         float x = plant.mX + plant.mWidth / 2f, y = plant.mY + plant.mHeight / 2f;
+        bool boosted = PopcornHeat.Active(plant);
         // Mark completion before any death/damage callback can reenter.
         plant.mTargetY = -1;
         plant.Die();
@@ -139,6 +140,7 @@ internal static class SunflowerFusions
             if (board.m_zombies[i] is { } zombie && zombie.mRow == row && SquashFusions.Eligible(board, zombie, range))
                 targets.Add((zombie, zombie.DataID));
         int damage = 1800 + 500 * victims.Count;
+        if (boosted) damage = PopcornHeat.Boost(damage);
         foreach (var (zombie, id) in targets)
         {
             if (zombie.DataID != id || !SquashFusions.Eligible(board, zombie, range)) continue;

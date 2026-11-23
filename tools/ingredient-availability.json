@@ -1964,6 +1964,16 @@
       "identity": "FusionPlant.DoomPult",
       "evidence": "Registers both source recipe orders and a landing explosion with ember craters. See references/frost-doom-pair/implementation-notes.md."
     },
+    "Popcorn-pult": {
+      "available": true,
+      "identity": "FusionPlant.PopcornPult",
+      "evidence": "Registers both Jalapeno and Kernel-pult orders. A butter impact boosts fire plant damage in its lane."
+    },
+    "Debris-pult": {
+      "available": true,
+      "identity": "FusionPlant.DebrisPult",
+      "evidence": "Registers both Doom-shroom and Kernel-pult orders. Butter can copy adjacent lobber shots, using charge gained from same-lane Ember deaths."
+    },
     "Bombrella": {
       "available": true,
       "identity": "FusionPlant.Bombrella",

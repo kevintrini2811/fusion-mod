@@ -21,7 +21,7 @@ internal static class MelonShell
         || FusionPlant.IsPuffLobber(identity) || FusionPlant.IsSilverLobber(identity)
         || FusionPlant.IsTriLobber(identity);
 
-    internal static Attack? Begin(Plant plant) => Current != null || !ChomperFusions.Active(plant)
+    internal static Attack? Begin(Plant plant) => Current != null || CornCopy.Current != null || !ChomperFusions.Active(plant)
         || plant.mIsAsleep || !Lobber(FusionPlant.From(plant)) ? null : new(plant);
 
     internal static void Finish(Attack? frame)

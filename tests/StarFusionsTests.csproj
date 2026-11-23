@@ -33,4 +33,7 @@
   </ItemGroup>
   <Import Project="Adapters/FusionIdentity.projitems" />
   <Import Project="Adapters/MetalArmor.projitems" />
+  <ItemGroup>
+    <Compile Include="Adapters/PopcornHeat.cs" />
+  </ItemGroup>
 </Project>

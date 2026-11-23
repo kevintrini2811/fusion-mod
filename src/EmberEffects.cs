@@ -85,6 +85,7 @@ internal static class EmberEffects
         if (item == null) return;
         bool explode = item.mGridY != 0;
         item.GridItemDie(); // Consume before the first nested death callback.
+        CornFusions.EmberDeath(death.Board, death.Row);
         Doomwood.ChargeRadius(death.Board, death.X, death.Y, ticks: 1000, units: 4);
         var nuts = new List<(Plant Plant, uint Id)>();
         for (int i = 0; i < death.Board.m_plants.Count; ++i)

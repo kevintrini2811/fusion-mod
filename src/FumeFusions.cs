@@ -165,7 +165,7 @@ internal static class FumeFusions
             if (identity == FusionPlant.PerfumeShroom && PerfumeShroom.TryHypnotize(plant, zombie)) continue;
             if (identity == FusionPlant.RayShroom) PlanternFusions.LaserHit(plant, zombie);
             if (zombie.mDead || zombie.IsDeadOrDying()) continue;
-            zombie.TakeDamage(damage, DamageFlags.BypassesShield
+            zombie.TakeDamage(PopcornHeat.Damage(plant, damage), DamageFlags.BypassesShield
                 | (identity == FusionPlant.FlameShroom || identity == FusionPlant.SootShroom
                     ? DamageFlags.DoesntLeaveBody : (DamageFlags)0));
             if (zombie.DataID != id || !SquashFusions.Eligible(plant.mBoard, zombie, plant.GetDamageRangeFlags(PlantWeapon.Primary))) continue;

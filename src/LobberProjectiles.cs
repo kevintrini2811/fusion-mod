@@ -7,11 +7,21 @@ namespace FusionMod;
 // mCobTargetRow snapshots damage; its sign snapshots Melon Pot's splash bonus.
 internal static class LobberProjectiles
 {
+    private const int PopcornKernel = -520460, PopcornButter = -520461,
+        DebrisKernel = -520462, DebrisButter = -520463;
+
+    internal static int CornMarker(bool hot, bool butter) => hot
+        ? butter ? PopcornButter : PopcornKernel : butter ? DebrisButter : DebrisKernel;
+
     private const int Taco = -520100, ButterTaco = -520110, Cob = -520140,
         ButterCob = -520160, Overripe = -520180, Cabbage = -520200, Salad = -520220, MetalMelon = -520240, ShellMelon = -520260, MagnetKernel = -520280, MagnetButter = -520300, IronMelon = -520320, DoomCabbage = -520340, BlubberButter = -520360, Solar = -520380, IronKernel = -520400, IronButter = -520420;
 
     internal static int Family(Projectile shot) => shot.mProjectileType switch
     {
+        ProjectileType.Kernel when shot.mCobTargetX == PopcornKernel => CornFusions.HotKernel,
+        ProjectileType.Butter when shot.mCobTargetX == PopcornButter => CornFusions.HotButter,
+        ProjectileType.Kernel when shot.mCobTargetX == DebrisKernel => CornFusions.EmberKernel,
+        ProjectileType.Butter when shot.mCobTargetX == DebrisButter => CornFusions.EmberButter,
         ProjectileType.Kernel when shot.mCobTargetX == IronKernel => 16,
         ProjectileType.Butter when shot.mCobTargetX == IronButter => 17,
         ProjectileType.Cabbage when shot.mCobTargetX is <= Solar - 1 and >= Solar - 6 => 15,
@@ -42,6 +52,7 @@ internal static class LobberProjectiles
     {
         var identity = FusionPlant.From(plant);
         bool butter = plant.mShootingCounter == 1;
+        if (CornFusions.Owns(identity)) { CornFusions.Shoot(plant, target, butter); return; }
         if (identity == FusionPlant.SolarPult) { FireSolar(plant, target); return; }
         if (identity == FusionPlant.DoomPult) { DoomPult.Shoot(plant, target); return; }
         int family = identity == FusionPlant.BoltPult ? butter ? 17 : 16 : identity == FusionPlant.DamagePult ? 13 : identity == FusionPlant.KernelMorph ? butter ? 11 : 10
@@ -162,6 +173,7 @@ internal static class LobberProjectiles
         int family = Family(shot);
         var board = shot.mBoard;
         if (family == 0 || shot.mDead || board == null) return;
+        if (family >= CornFusions.HotKernel) { CornFusions.Impact(shot, direct, family); return; }
         if (family == 15) { SolarImpact(shot, direct); return; }
         if (family == 13) { DamageImpact(shot, direct); return; }
         if (direct != null && (!SquashFusions.Eligible(board, direct, DamageRangeFlags.Ground)

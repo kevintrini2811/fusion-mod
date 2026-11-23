@@ -142,7 +142,7 @@ internal static class SquashFusions
         ElementalBlast(landing, landing.Identity == FusionPlant.IcySquash);
     }
 
-    internal static void ElementalBlast(Landing landing, bool ice)
+    internal static void ElementalBlast(Landing landing, bool ice, int? damage = null)
     {
         if (!ice) ElementalNuts.Heal(landing.Board, true, landing.Row);
         var board = landing.Board;
@@ -166,7 +166,7 @@ internal static class SquashFusions
         {
             if (zombie.DataID != id || !Eligible(board, zombie, range)) continue;
             if (!ice) zombie.RemoveColdEffects();
-            zombie.TakeDamage(ice ? 600 : 1800,
+            zombie.TakeDamage(damage ?? (ice ? 600 : 1800),
                 DamageFlags.HitsShieldAndBody | (ice ? (DamageFlags)0 : DamageFlags.DoesntLeaveBody));
             if (!ice || zombie.DataID != id || !Eligible(board, zombie, range)) continue;
             // HitIceTrap owns immunity and the native freeze controller. Suppress

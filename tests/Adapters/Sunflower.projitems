@@ -1,5 +1,6 @@
 <Project>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)PopcornHeat.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UtilityMines.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../src/SunflowerFusions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../src/Fertilizer.cs" />

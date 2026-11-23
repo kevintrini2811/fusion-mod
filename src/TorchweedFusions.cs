@@ -105,13 +105,13 @@ internal static class TorchweedFusions
                 vehicleContact = true;
                 continue;
             }
-            FireDamage(zombie);
+            FireDamage(zombie, PopcornHeat.Damage(plant, 40));
             if (zombie.DataID == id && zombie.mBoard?.Pointer == board.Pointer && !zombie.mDead) zombie.RemoveColdEffects();
         }
         if (vehicleContact && plant.DataID == plantId && !plant.mDead) plant.Die();
     }
 
-    internal static void FireDamage(Zombie zombie)
+    internal static void FireDamage(Zombie zombie, int damage = 40)
     {
         // Native TakeDamage owns modifiers and its inlined flying-armor writer.
         // Source Balloon.FirstArmorTakeDamage absorbs all overflow on this hit.
@@ -123,7 +123,7 @@ internal static class TorchweedFusions
         {
             // DoesntLeaveBody suppresses native balloon popping, so reserve it
             // for body hits after the original flying armor has been consumed.
-            zombie.TakeDamage(40, DamageFlags.BypassesShield | (armor ? (DamageFlags)0 : DamageFlags.DoesntLeaveBody));
+            zombie.TakeDamage(damage, DamageFlags.BypassesShield | (armor ? (DamageFlags)0 : DamageFlags.DoesntLeaveBody));
         }
         finally { TorchweedBalloonArmor.Current = previous; }
     }

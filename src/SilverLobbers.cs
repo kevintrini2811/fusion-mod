@@ -71,13 +71,13 @@ internal static class SilverLobbers
         --plant.mStartRow;
     }
 
-    internal static void Fire(Plant plant, Zombie target)
+    internal static void Fire(Plant plant, Zombie? target)
     {
         bool melon = FusionPlant.From(plant) == FusionPlant.SilverMelon;
         bool kernel = FusionPlant.From(plant) == FusionPlant.SilverKernel;
         bool butter = kernel && plant.mShootingCounter == 1;
         var shot = plant.mBoard.AddProjectile(plant.mX + plant.mWidth / 2f,
-            plant.mY + plant.mHeight / 2f - 10, plant.mRenderOrder + 1, kernel ? target.mRow : plant.mRow,
+            plant.mY + plant.mHeight / 2f - 10, plant.mRenderOrder + 1, kernel ? target?.mRow ?? plant.mRow : plant.mRow,
             kernel ? butter ? ProjectileType.Butter : ProjectileType.Kernel
                 : melon ? ProjectileType.Melon : ProjectileType.Cabbage);
         if (shot == null || shot.mDead) return;

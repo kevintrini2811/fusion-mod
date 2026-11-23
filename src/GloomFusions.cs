@@ -71,7 +71,7 @@ internal static class GloomFusions
             bool fire = identity == FusionPlant.FlameGloomShroom;
             if (identity == FusionPlant.FrostGloomShroom) FusionStatuses.Chill(zombie);
             if (fire) zombie.RemoveColdEffects();
-            zombie.TakeDamage(identity == FusionPlant.GloomShroom ? 20 : 40,
+            zombie.TakeDamage(PopcornHeat.Damage(plant, identity == FusionPlant.GloomShroom ? 20 : 40),
                 DamageFlags.BypassesShield | (fire ? DamageFlags.DoesntLeaveBody : (DamageFlags)0));
             if (zombie.DataID != id || !InRange(plant, zombie)) continue;
             if (identity == FusionPlant.FrostGloomShroom) SnowPea.Hit(zombie, 5);

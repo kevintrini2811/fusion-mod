@@ -1,4 +1,6 @@
-# Fusion Mod 24.16.0
+# Fusion Mod 24.17.0
+
+Version 24.17.0 adds Popcorn-pult and Debris-pult. Fuse Kernel-pult with Jalapeno or Doom-shroom in either order. Popcorn-pult burns its lane with butter and briefly boosts fire plant damage there. Debris-pult marks its targets with Ember and gains energy when a marked zombie dies in its lane. With at least two energy, its butter volley copies up to one primary shot from each adjacent lobber, spending one energy per successful copy.
 
 Version 24.16.0 adds Doomwood and Doombrella. Fuse Doom-shroom with Torchwood or Umbrella Leaf in either order. Charged Doomwood ignites ember-spreading peas and spends energy to upgrade Doom projectiles. Doombrella marks zombies with Ember during ground knockback and launches a carrier that splits toward marked targets in its row. The two plants use tinted versions of existing models.
 

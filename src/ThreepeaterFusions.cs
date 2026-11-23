@@ -151,10 +151,11 @@ internal static class ThreepeaterFusions
                 projectile.mShadowY -= (targetY - originY) - (adjacentY - originY);
             }
             if (FusionPlant.From(plant) == FusionPlant.PhoenixThreepeater)
-                PhoenixProjectiles.Mark(projectile);
+                PhoenixProjectiles.Mark(projectile, plant);
             else if (FusionPlant.From(plant) == FusionPlant.ScorchedThreepeater)
             {
                 projectile.mCobTargetX = ScorchedMarker;
+                projectile.mCobTargetRow = PopcornHeat.Active(plant) ? 1 : 0;
                 ImportedPeaVisuals.RegisterScorchedProjectile(projectile);
             }
             else if (FusionPlant.From(plant) == FusionPlant.CherrySpreader)
@@ -296,6 +297,7 @@ internal static class ScorchedDamagePatch
         // already strengthened 40-damage pea. Native fire splash is one third.
         theDamage = impact.Projectile.mProjectileType is ProjectileType.Fireball or ProjectileType.PeashooterFireball
             ? checked((theDamage * 3 + 1) / 2) : checked(theDamage * 2);
+        if (impact.Projectile.mCobTargetRow == 1) theDamage = PopcornHeat.Boost(theDamage);
     }
 }
 [HarmonyPatch(typeof(Projectile), nameof(Projectile.Update))]

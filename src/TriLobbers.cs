@@ -89,6 +89,13 @@ internal static class TriLobbers
         }
     }
 
+    internal static void CopyPrimary(Plant plant, Zombie? target)
+    {
+        if (FusionPlant.From(plant) == FusionPlant.CabbageTriPult)
+            LobberProjectiles.Fire(plant, plant.mRow, target, false, 2);
+        else Fire(plant, plant.mRow, target, false);
+    }
+
     private static void Fire(Plant plant, int row, Zombie? target, bool edge)
     {
         bool kernel = FusionPlant.From(plant) == FusionPlant.KernelTriPult;

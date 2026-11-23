@@ -249,7 +249,7 @@ internal static class PumpkinSupport
     internal static void ReleaseFire(Plant shell)
     {
         if (shell.mTargetX < 1800) return;
-        int damage = shell.mTargetX;
+        int damage = PopcornHeat.Damage(shell, shell.mTargetX);
         shell.mTargetX = 0;
         var previous = releasingFire;
         releasingFire = shell.Pointer;

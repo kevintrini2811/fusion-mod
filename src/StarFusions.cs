@@ -94,9 +94,10 @@ internal static class StarFusions
                 var death = CaptureSpicyDeath(plant);
                 if (death != null)
                 {
+                    bool boosted = PopcornHeat.Active(plant);
                     plant.mDoSpecialCountdown = 1;
                     plant.Die();
-                    if (plant.mDead) Explode(death);
+                    if (plant.mDead) Explode(death, boosted);
                     else plant.mDoSpecialCountdown = 0;
                 }
             }
@@ -171,10 +172,10 @@ internal static class StarFusions
         // The timer owns its completion too. Native death entry paths can be
         // inlined; the saved latch prevents a hooked death from firing twice.
         plant.mDoSpecialCountdown = 1;
-        Explode(death);
+        Explode(death, PopcornHeat.Active(plant));
     }
 
-    internal static void Explode(CherryBombPlants.Death death)
+    internal static void Explode(CherryBombPlants.Death death, bool boosted)
     {
         var board = death.Board;
         // Native DoFwoosh owns the complete row fire artwork (including roof
@@ -185,11 +186,11 @@ internal static class StarFusions
         // Reuse the existing Jalapeno landing path, including cold removal,
         // elemental-nut healing, hot-pot activation and native ash damage.
         SquashFusions.ElementalBlast(new(board, death.Id, death.Identity,
-            death.Col, death.Row, death.X, death.Y, death.Order), false);
+            death.Col, death.Row, death.X, death.Y, death.Order), false, boosted ? 2700 : 1800);
         foreach (float angle in StarProjectiles.Angles)
             for (int spread = -20; spread <= 20; spread += 10)
                 StarProjectiles.Spawn(board, death.X, death.Y, death.Order, death.Row, 3,
-                    angle + spread, 6, 100);
+                    angle + spread, 6, boosted ? 150 : 100);
     }
 
     internal static bool Bite(Plant plant, Zombie zombie)

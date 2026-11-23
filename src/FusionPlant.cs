@@ -362,6 +362,8 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
     internal static readonly FusionPlant Starglow = new(SeedType.Starfruit, SeedType.Plantern);
     internal static readonly FusionPlant FrostburnWood = new(SeedType.Torchwood, SeedType.Iceshroom);
     internal static readonly FusionPlant DoomPult = new(SeedType.Melonpult, SeedType.Doomshroom);
+    internal static readonly FusionPlant PopcornPult = new(SeedType.Kernelpult, SeedType.Jalapeno);
+    internal static readonly FusionPlant DebrisPult = new(SeedType.Kernelpult, SeedType.Doomshroom);
     internal static readonly FusionPlant Bombrella = new(SeedType.Umbrella, SeedType.Cherrybomb);
     internal static readonly FusionPlant Doombrella = new(SeedType.Umbrella, SeedType.Doomshroom);
     internal static readonly FusionPlant Levitater = new(SeedType.Blover, SeedType.Potatomine);
@@ -529,7 +531,8 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
         plant == LettucePult || plant == ButternutPult || plant == GourdPult ||
         plant == SpringMelon || plant == MelonMorph || plant == KernelMorph ||
         plant == MetalPult || plant == DamagePult || plant == SolarPult ||
-        plant == BoltPult || plant == DoomPult;
+        plant == BoltPult || plant == DoomPult || plant == PopcornPult ||
+        plant == DebrisPult;
 
     internal static bool IsEnergyNut(FusionPlant plant) =>
         plant == CabbageNut || plant == MelonNut;
@@ -713,10 +716,11 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
         plant == DroneNut || plant == CactusDrone || plant == CherryDrone ||
         plant == FallMelon || plant == SquashDrone || plant == LumosAngler ||
         plant == Starglow || plant == FrostburnWood || plant == DoomPult ||
-        plant == Bombrella || plant == Doombrella || plant == Levitater ||
-        plant == AnchorShroom || plant == OrcaShroom || plant == TrippyShroom ||
-        plant == CometShroom || plant == CatalystShroom || plant == CryonicShroom ||
-        plant == CurseShroom || plant == ZodiacShroom;
+        plant == PopcornPult || plant == DebrisPult || plant == Bombrella ||
+        plant == Doombrella || plant == Levitater || plant == AnchorShroom ||
+        plant == OrcaShroom || plant == TrippyShroom || plant == CometShroom ||
+        plant == CatalystShroom || plant == CryonicShroom || plant == CurseShroom ||
+        plant == ZodiacShroom;
 
     internal static FusionPlant From(Plant plant) =>
         (plant.mSeedType, plant.mImitaterType) switch
@@ -1074,6 +1078,8 @@ internal readonly record struct FusionPlant(SeedType NativeType, SeedType Marker
             (SeedType.Starfruit, SeedType.Plantern) => Starglow,
             (SeedType.Torchwood, SeedType.Iceshroom) => FrostburnWood,
             (SeedType.Melonpult, SeedType.Doomshroom) => DoomPult,
+            (SeedType.Kernelpult, SeedType.Jalapeno) => PopcornPult,
+            (SeedType.Kernelpult, SeedType.Doomshroom) => DebrisPult,
             (SeedType.Umbrella, SeedType.Cherrybomb) => Bombrella,
             (SeedType.Umbrella, SeedType.Doomshroom) => Doombrella,
             (SeedType.Blover, SeedType.Potatomine) => Levitater,

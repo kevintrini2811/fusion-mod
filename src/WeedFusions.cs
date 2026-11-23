@@ -67,6 +67,7 @@ internal static class WeedAttackPatch
         WeedFusions.CurrentAttack = new(__instance.mBoard, __instance.DataID, identity);
         if (identity == FusionPlant.TangleWeed) theDamage = 20;
         else if (identity != FusionPlant.Solarweed) theDamage = 40;
+        theDamage = PopcornHeat.Damage(__instance, theDamage);
         return true;
     }
 

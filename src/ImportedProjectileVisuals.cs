@@ -264,6 +264,8 @@ internal static partial class ImportedPeaVisuals
             10 => MagnetKernelProjectileAssets, 11 => MagnetButterProjectileAssets, 12 => IronMelonProjectileAssets, 13 => DoomCabbageProjectileAssets,
             14 => ButterProjectileAssets, 15 => SolarCabbageProjectileAssets,
             16 => IronKernelProjectileAssets, 17 => IronButterProjectileAssets,
+            CornFusions.HotKernel or CornFusions.EmberKernel => KernelProjectileAssets,
+            CornFusions.HotButter or CornFusions.EmberButter => ButterProjectileAssets,
             6 => LobberProjectiles.Remaining(projectile) == 0 ? CabbageProjectileAssets : TriCabbageProjectileAssets,
             _ => null
         };
@@ -521,8 +523,10 @@ internal static partial class ImportedPeaVisuals
                 : assets == FireMelonProjectileAssets ? ElementalLobbers.Family(projectile) == 10
                 : assets == SaladProjectileAssets ? LobberProjectiles.Family(projectile) == 7
                 : assets == KernelProjectileAssets ? TriLobbers.Family(projectile) == 1
+                    || LobberProjectiles.Family(projectile) is CornFusions.HotKernel or CornFusions.EmberKernel
                     || projectile.mProjectileType == ProjectileType.Kernel && AirLobbers.IsShot(projectile)
-                : assets == ButterProjectileAssets ? TriLobbers.Family(projectile) == 2 || LobberProjectiles.Family(projectile) == 14
+                : assets == ButterProjectileAssets ? TriLobbers.Family(projectile) == 2
+                    || LobberProjectiles.Family(projectile) is 14 or CornFusions.HotButter or CornFusions.EmberButter
                     || projectile.mProjectileType == ProjectileType.Butter && AirLobbers.IsShot(projectile)
                 : assets == MelonProjectileAssets ? UmbrellaVariants.ReflectedMelon(projectile) || LobberProjectiles.Family(projectile) == 9 || SquashLobbers.Family(projectile) == 7 || NutProjectiles.Family(projectile) == 2 || TriLobbers.Family(projectile) == 3
                     || projectile.mProjectileType == ProjectileType.Melon && AirLobbers.IsShot(projectile)
@@ -623,6 +627,9 @@ internal static partial class ImportedPeaVisuals
                         renderer.color *= new Color(1.5f, .7f, .28f, 1);
                     if (DoomProjectiles.Family(projectile) >= Doomwood.PurplePea && node.Name != "Shadow")
                         renderer.color *= new Color(1, .58f, 1.35f, 1);
+                    int corn = LobberProjectiles.Family(projectile);
+                    if (corn >= CornFusions.HotKernel && node.Name != "Shadow")
+                        renderer.color *= CornFusions.Hot(corn) ? new Color(1, .46f, .3f, 1) : new Color(.75f, .49f, 1, 1);
                 }
                 Pose(model, transforms, FusionProjectileTime.AgeSeconds(projectile), null);
                 if (ReportedProjectileBoards.Add((Board, assets.Name)))

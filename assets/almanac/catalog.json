@@ -1851,6 +1851,33 @@
     "Portrait": "1399.png"
   },
   {
+    "SourceId": 1411,
+    "Identity": "FusionPlant.DebrisPult",
+    "CanonicalName": "Debris-pult",
+    "English": {
+      "Name": "Debris-pult",
+      "Info": "Lobs kernels for 40 damage or butter for 60 damage. Surviving targets gain Ember. Butter also stuns its target for four seconds.",
+      "Flavor": "",
+      "Notes": "Starts with 10 energy and gains one when an Ember-marked zombie dies in its lane. With at least two energy, a butter volley copies one primary shot from each adjacent lobber, spending one energy per copy.",
+      "Recipes": [
+        "Doom-shroom + Kernel-pult"
+      ]
+    },
+    "German": {
+      "Name": "Glutkornapult",
+      "Info": "Wirft Maiskörner für 40 Schaden oder Butter für 60 Schaden. Überlebende Ziele erhalten Glut. Butter lähmt ihr Ziel zusätzlich vier Sekunden lang.",
+      "Flavor": "",
+      "Notes": "Startet mit 10 Energie und erhält eine, wenn ein Zombie mit Glut in derselben Reihe stirbt. Ab zwei Energie kopiert ein Butterwurf je einen Primärschuss von benachbarten Katapulten. Jede Kopie kostet eine Energie.",
+      "Recipes": [
+        "Unheilpilz + Kornapult"
+      ]
+    },
+    "Recipes": [
+      "Doom-shroom + Kernel-pult"
+    ],
+    "Portrait": "1209.png"
+  },
+  {
     "SourceId": 1277,
     "Identity": "FusionPlant.DeathStar",
     "CanonicalName": "Death Star",
@@ -5815,6 +5842,33 @@
       "Peashooter + Poison Pea"
     ],
     "Portrait": "1386.png"
+  },
+  {
+    "SourceId": 1400,
+    "Identity": "FusionPlant.PopcornPult",
+    "CanonicalName": "Popcorn-pult",
+    "English": {
+      "Name": "Popcorn-pult",
+      "Info": "Lobs hot kernels for 30 damage or butter for 50 damage across the lane. Hot kernels overheat their targets. Butter also stuns on a direct hit.",
+      "Flavor": "",
+      "Notes": "A butter impact boosts fire plant damage in the same lane by 50% for six seconds. Phoenix Threepeater receives the boost for three seconds.",
+      "Recipes": [
+        "Jalapeno + Kernel-pult"
+      ]
+    },
+    "German": {
+      "Name": "Popkornapult",
+      "Info": "Wirft heiße Maiskörner für 30 Schaden oder Butter für 50 Schaden in der ganzen Reihe. Heiße Maiskörner überhitzen ihre Ziele. Direkte Buttertreffer lähmen zusätzlich.",
+      "Flavor": "",
+      "Notes": "Buttertreffer erhöhen den Schaden von Feuerpflanzen in derselben Reihe sechs Sekunden lang um 50 %. Beim Phönix-Dreifachschießer hält der Bonus drei Sekunden.",
+      "Recipes": [
+        "Jalapeno + Kornapult"
+      ]
+    },
+    "Recipes": [
+      "Jalapeno + Kernel-pult"
+    ],
+    "Portrait": "1209.png"
   },
   {
     "SourceId": 1353,

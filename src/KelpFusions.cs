@@ -16,12 +16,13 @@ internal static class KelpFusions
             plant.mX + plant.mWidth / 2f, plant.mY + plant.mHeight / 2f, plant.mRenderOrder);
     }
 
-    internal static void OnDeath(CherryBombPlants.Death death)
+    internal static void OnDeath(Plant plant, CherryBombPlants.Death death)
     {
         var board = death.Board;
         bool fire = death.Identity == FusionPlant.SpicyKelp;
         if (fire) ElementalNuts.Heal(board, true, death.Row);
-        DoomEffects.Damage(board, death.Row, death.X, death.Y, death.Order, fire);
+        DoomEffects.Damage(board, death.Row, death.X, death.Y, death.Order, fire,
+            damage: PopcornHeat.Damage(plant, 1800));
     }
 }
 
@@ -35,6 +36,6 @@ internal static class KelpFusionDeathPatch
     internal static void Postfix(Plant __instance, CherryBombPlants.Death? __state)
     {
         if (__state != null && __instance.mDead && __instance.DataID == __state.Id
-            && __instance.mBoard?.Pointer == __state.Board.Pointer) KelpFusions.OnDeath(__state);
+            && __instance.mBoard?.Pointer == __state.Board.Pointer) KelpFusions.OnDeath(__instance, __state);
     }
 }

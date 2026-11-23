@@ -162,7 +162,7 @@ namespace FusionMod {
     }
     internal static class SquashFusions {
         internal sealed record Landing(Board Board,uint Id,FusionPlant Identity,int Col,int Row,float X,float Y,int Order);
-        internal static void ElementalBlast(Landing hit,bool ice) => ++hit.Board.RowBlasts;
+        internal static void ElementalBlast(Landing hit,bool ice,int? damage = null) => ++hit.Board.RowBlasts;
         internal static bool Eligible(Board board,Zombie z,DamageRangeFlags flags) => z.mBoard==board&&!z.mDead&&!z.Dying&&!z.mMindControlled && (flags & (z.Flying ? DamageRangeFlags.Flying : DamageRangeFlags.Ground)) != 0;
     }
     internal static class SupportFusions { internal static bool CanRedirect(Plant p,Zombie z) => z.mBoard==p.mBoard&&!z.mDead&&!z.mMindControlled&&!z.mYuckyFace; }

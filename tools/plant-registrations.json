@@ -1792,6 +1792,18 @@
       "model": "MelonMorph"
     },
     {
+      "name": "PopcornPult",
+      "native": "Kernelpult",
+      "marker": "Jalapeno",
+      "model": "KernelMorph"
+    },
+    {
+      "name": "DebrisPult",
+      "native": "Kernelpult",
+      "marker": "Doomshroom",
+      "model": "KernelMorph"
+    },
+    {
       "name": "Bombrella",
       "native": "Umbrella",
       "marker": "Cherrybomb",
@@ -2150,7 +2162,9 @@
       "DamagePult",
       "SolarPult",
       "BoltPult",
-      "DoomPult"
+      "DoomPult",
+      "PopcornPult",
+      "DebrisPult"
     ],
     "IsEnergyNut": [
       "CabbageNut",

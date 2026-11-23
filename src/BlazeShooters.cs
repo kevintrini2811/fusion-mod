@@ -8,8 +8,8 @@ namespace FusionMod;
 // phase. JalaPeashooter selects bullet 175; Bullet_pea_jala heats BEFORE damage.
 internal static class BlazeShooters
 {
-    internal sealed record Shot(IntPtr Board, uint Id);
-    internal sealed record Impact(Zombie Zombie, IntPtr Board, uint Id);
+    internal sealed record Shot(IntPtr Board, uint Id, int Damage);
+    internal sealed record Impact(Zombie Zombie, IntPtr Board, uint Id, int Damage);
     private static readonly Dictionary<IntPtr, Shot> Shots = new();
     [ThreadStatic] internal static Plant? FiringPlant;
     [ThreadStatic] internal static Impact? CurrentImpact;
@@ -25,7 +25,7 @@ internal static class BlazeShooters
             || projectile.mDead || projectile.mBoard == null || plant.mBoard?.Pointer != projectile.mBoard.Pointer
             || projectile.mProjectileType is not (ProjectileType.Pea or ProjectileType.PeashooterPea)
             || Contains(projectile)) return;
-        Shots[projectile.Pointer] = new(projectile.mBoard.Pointer, projectile.DataID);
+        Shots[projectile.Pointer] = new(projectile.mBoard.Pointer, projectile.DataID, PopcornHeat.Damage(plant, 30));
         ImportedPeaVisuals.RegisterBlazeProjectile(projectile);
     }
 
@@ -35,7 +35,7 @@ internal static class BlazeShooters
             || zombie.IsDeadOrDying() || zombie.mMindControlled
             || zombie.mBoard?.Pointer != projectile.mBoard.Pointer) return null;
         Overheat.Apply(zombie);
-        return new(zombie, projectile.mBoard.Pointer, zombie.DataID);
+        return new(zombie, projectile.mBoard.Pointer, zombie.DataID, Shots[projectile.Pointer].Damage);
     }
 
     internal static void Forget(Projectile projectile)
@@ -92,7 +92,7 @@ internal static class BlazeDamagePatch
         if (!BlazeShooters.DamagePending || impact == null || impact.Zombie.Pointer != __instance.Pointer
             || impact.Id != __instance.DataID || impact.Board != __instance.mBoard?.Pointer) return;
         BlazeShooters.DamagePending = false;
-        theDamage = 30;
+        theDamage = impact.Damage;
     }
 }
 

@@ -10,10 +10,10 @@ internal static class PhoenixProjectiles
     private const int Marker = -590000;
     internal static bool Contains(Projectile shot) => shot.mProjectileType is ProjectileType.Pea or ProjectileType.PeashooterPea
         && shot.mCobTargetX is <= Marker - 1 and >= Marker - 3;
-    internal static void Mark(Projectile shot)
+    internal static void Mark(Projectile shot, Plant plant)
     {
         shot.mCobTargetX = Marker - 3;
-        shot.mCobTargetRow = 160;
+        shot.mCobTargetRow = PopcornHeat.Damage(plant, 160);
         ImportedPeaVisuals.EnsurePhoenixProjectile(shot);
     }
     internal static bool Impact(Projectile shot, Zombie? zombie)

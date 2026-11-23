@@ -27,4 +27,7 @@
   <ItemGroup>
     <Compile Include="Adapters/PumpkinSupport.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Adapters/PopcornHeat.cs" />
+  </ItemGroup>
 </Project>

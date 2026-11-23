@@ -71,8 +71,8 @@ internal static class ElementalLobbers
         if (shot == null || shot.mDead) return;
         shot.mCobTargetX = identity == FusionPlant.Coldslaw ? Cold
             : identity == FusionPlant.KimchiPult ? Hot : butter ? Butter : Kernel;
-        shot.mCobTargetRow = identity == FusionPlant.Coldslaw ? 40
-            : identity == FusionPlant.KimchiPult ? 60 : butter ? 40 : 20;
+        shot.mCobTargetRow = PopcornHeat.Damage(plant, identity == FusionPlant.Coldslaw ? 40
+            : identity == FusionPlant.KimchiPult ? 60 : butter ? 40 : 20);
         LobberProjectiles.Launch(shot, PuffLobbers.Target(plant), PuffLobbers.FlightTicks);
         shot.mHitTorchwoodGridX = identity == FusionPlant.Coldslaw ? unchecked((int)plant.DataID) : 0;
     }
@@ -150,7 +150,8 @@ internal static class ElementalLobbers
         shot.mCobTargetX = identity == FusionPlant.GarbagePult ? GarlicCabbage
             : corn ? butter ? GarlicButter : GarlicKernel
             : identity == FusionPlant.GarlicPult ? GarlicMelon : identity == FusionPlant.HypnoMelon ? HypnoMelon : FireMelon;
-        int damage = identity == FusionPlant.SummerMelon || identity == FusionPlant.HypnoMelon ? 120 : melon ? 100 : butter ? 60 : 40;
+        int damage = PopcornHeat.Damage(plant,
+            identity == FusionPlant.SummerMelon || identity == FusionPlant.HypnoMelon ? 120 : melon ? 100 : butter ? 60 : 40);
         shot.mCobTargetRow = melon && PotBoosts.HasSupport(plant, FusionPlant.MelonPot) ? -damage : damage;
         LobberProjectiles.Launch(shot, PuffLobbers.Target(plant), PuffLobbers.FlightTicks);
     }

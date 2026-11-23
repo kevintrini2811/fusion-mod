@@ -75,7 +75,7 @@ internal static class PuffLobbers
         if (--plant.mStartRow == 0) plant.mShootingCounter = 0;
     }
 
-    internal static void Fire(Plant plant, Zombie target)
+    internal static void Fire(Plant plant, Zombie? target)
     {
         var identity = FusionPlant.From(plant);
         bool corn = identity == FusionPlant.BabyCorn;

@@ -4,4 +4,7 @@
   <ItemGroup><Compile Include="Adapters/FusionTime.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../src/FusionRecipes.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../src/Doomwood.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="Adapters/PopcornHeat.cs" />
+  </ItemGroup>
 </Project>

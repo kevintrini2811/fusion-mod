@@ -13,12 +13,14 @@ internal static class LobberFusions
 
     internal static void Initialize(Plant plant)
     {
-        if (!FusionPlant.IsMixedLobber(FusionPlant.From(plant))) return;
-        plant.mPlantHealth = plant.mPlantMaxHealth = (FusionPlant.From(plant) == FusionPlant.MetalPult || FusionPlant.From(plant) == FusionPlant.BoltPult) ? 2000 : 300;
-        plant.mLaunchRate = FusionPlant.From(plant) == FusionPlant.DamagePult ? 1500
-            : FusionPlant.From(plant) == FusionPlant.SaladPult || FusionPlant.From(plant) == FusionPlant.SolarPult ? 500 : 300;
+        var identity = FusionPlant.From(plant);
+        if (!FusionPlant.IsMixedLobber(identity)) return;
+        plant.mPlantHealth = plant.mPlantMaxHealth = identity == FusionPlant.MetalPult || identity == FusionPlant.BoltPult ? 2000 : 300;
+        plant.mLaunchRate = identity == FusionPlant.DamagePult ? 1500
+            : identity == FusionPlant.SaladPult || identity == FusionPlant.SolarPult ? 500 : 300;
         plant.mTargetX = 0;
         plant.mLaunchCounter = plant.mStartRow = plant.mShootingCounter = 0;
+        if (identity == FusionPlant.DebrisPult) plant.mTargetY = 10;
         SquashLobbers.Initialize(plant);
     }
 

@@ -508,6 +508,8 @@ internal static partial class ImportedPeaVisuals
         new(FusionPlant.Starglow, "WinterStarfruit"),
         new(FusionPlant.FrostburnWood, "Scorchwood"),
         new(FusionPlant.DoomPult, "MelonMorph"),
+        new(FusionPlant.PopcornPult, "KernelMorph"),
+        new(FusionPlant.DebrisPult, "KernelMorph"),
         new(FusionPlant.Bombrella, "UmbrellaHusk"),
         new(FusionPlant.Doombrella, "UmbrellaHusk"),
         new(FusionPlant.Levitater, "PeatatoMine"),
@@ -1267,7 +1269,7 @@ internal static partial class ImportedPeaVisuals
             if (FusionPlant.IsMixedLobber(assets.Identity))
                 shoot = !preview && Plant.mStartRow > 0
                     ? (LobberFusions.Duration(assets.Identity) - Plant.mStartRow) * .01f : null;
-            if ((assets.Identity == FusionPlant.TacoPult || assets.Identity == FusionPlant.CobPult || assets.Identity == FusionPlant.Cobsicle || assets.Identity == FusionPlant.ClovePult || assets.Identity == FusionPlant.ButternutPult || assets.Identity == FusionPlant.KernelMorph || assets.Identity == FusionPlant.BoltPult)
+            if ((assets.Identity == FusionPlant.TacoPult || assets.Identity == FusionPlant.CobPult || assets.Identity == FusionPlant.Cobsicle || assets.Identity == FusionPlant.ClovePult || assets.Identity == FusionPlant.ButternutPult || assets.Identity == FusionPlant.KernelMorph || assets.Identity == FusionPlant.BoltPult || CornFusions.Owns(assets.Identity))
                 && !preview && Plant.mShootingCounter == 1) shootClip = "shoot2";
             if (assets.Identity == FusionPlant.KernelTriPult && !preview && Plant.mShootingCounter == 1)
                 shootClip = "shoot2";
@@ -2237,6 +2239,8 @@ internal static partial class ImportedPeaVisuals
             if (assets.Identity == FusionPlant.FrostburnWood) tint *= new Color(.65f, .87f, 1, 1);
             if (assets.Identity == FusionPlant.Bombrella) tint *= new Color(1, .69f, .62f, 1);
             if (assets.Identity == FusionPlant.Doombrella) tint *= new Color(.68f, .57f, 1, 1);
+            if (assets.Identity == FusionPlant.PopcornPult) tint *= new Color(1, .60f, .39f, 1);
+            if (assets.Identity == FusionPlant.DebrisPult) tint *= new Color(.66f, .54f, .94f, 1);
             if (assets.Identity == FusionPlant.Doomwood) tint *= !preview && Plant.mTargetY <= 0
                 ? new Color(.64f, .60f, .66f, 1) : new Color(.78f, .53f, 1, 1);
             if (assets.Identity == FusionPlant.AnchorShroom) tint *= new Color(.62f, .84f, 1, 1);

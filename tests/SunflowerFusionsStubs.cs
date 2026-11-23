@@ -73,4 +73,6 @@ namespace FusionMod {
  internal static class AirRaidFusions { internal static void Fertilize(Plant plant) { } }
  internal static class EatingShrooms { internal static void Fertilize(Il2CppReloaded.Gameplay.Plant plant) { } }
  internal static class Spicicle { internal static void Fertilize(Il2CppReloaded.Gameplay.Plant plant) { } }
+ internal static class Doomwood { internal static void Fertilize(Plant plant) { } }
+ internal static class UmbrellaShell { internal static void Fertilize(Plant plant) { } }
 }
